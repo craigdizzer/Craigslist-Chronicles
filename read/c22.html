@@ -35,6 +35,25 @@ h1{font-size:2.1rem}h1:after{content:"";display:block;width:4rem;height:2px;back
 .phase{text-align:center;font-size:1.1rem;color:var(--acc)!important;margin:.2em 0 1.2em}
 .phase strong{font-weight:400;color:var(--acc)!important}
 p.kicker{color:var(--acc)!important}
+</style><style id="hkfx">h1,h2,h3,.disp,.phase{text-shadow:0.083em -0.000em 0 rgba(202,195,160,0.32),0.059em -0.059em 0 rgba(202,195,160,0.32),0.000em -0.083em 0 rgba(202,195,160,0.32),-0.059em -0.059em 0 rgba(202,195,160,0.32),-0.083em -0.000em 0 rgba(202,195,160,0.32),-0.059em 0.059em 0 rgba(202,195,160,0.32),-0.000em 0.083em 0 rgba(202,195,160,0.32),0.059em 0.059em 0 rgba(202,195,160,0.32),0 0 .35em rgba(202,195,160,.35)}</style><style id="pgcss">
+body.paged{overflow:hidden;height:100vh;height:100dvh;display:flex;flex-direction:column}
+body.paged header.top{flex:none}
+body.paged footer{display:none}
+body.paged main{flex:1 1 auto;min-height:0;width:calc(100% - 18px);max-width:38rem;margin:6px auto 4px;padding:0!important;overflow:hidden;position:relative;display:flex}
+.pager{flex:1;min-width:0;padding:18px 22px;overflow:hidden;position:relative}
+.pg-inner{font-size:18px;line-height:1.55;column-fill:auto;transition:transform .28s ease;will-change:transform}
+.pg-inner h1,.pg-inner h2,.pg-inner h3,.pg-inner .disp,.pg-inner .phase,.pg-inner .kicker{break-after:avoid}
+.pg-inner p{orphans:2;widows:2}
+.pg-inner figure{break-before:column;break-after:column;break-inside:avoid;margin:0;display:flex;align-items:center;justify-content:center;height:var(--ph)}
+.pg-inner figure:last-child{break-after:auto}
+.pg-inner figure img{max-width:100%;max-height:var(--ph);width:auto;height:auto;object-fit:contain}
+.pg-inner tr{break-inside:avoid}
+.pgbar{display:none}
+body.paged .pgbar{display:flex;flex:none;align-items:center;justify-content:space-between;gap:10px;max-width:38rem;width:calc(100% - 18px);margin:0 auto 8px;font:.78rem/1 EBG,Georgia,serif;letter-spacing:.06em;opacity:.8}
+.pgbar button{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:1px solid currentColor;border-radius:99px;padding:5px 11px;opacity:.75;cursor:pointer}
+.pgbar .pc{font-variant-numeric:tabular-nums}
+.pgbar .hint{opacity:.7}
+body:not(.paged) .pgbar{display:flex;justify-content:center;margin:0 auto 22px}
 </style></head><body class="">
 <header class="top"><nav class="nav"><a href="c21.html">&#8249; Previous</a><a href="../index.html">Contents</a><a href="c23.html">Next &#8250;</a></nav></header><main><p class="group">Book III — The Miracle That Remained</p>
 <p class="kicker" style="color:#3d63b1">CHAPTER TWENTY-TWO</p>
@@ -1856,4 +1875,58 @@ p.kicker{color:var(--acc)!important}
 <h1 style="color:#8b8e89">The Penitent Guardian</h1>
 <p class="kicker" style="color:#d9ccb8"><em>A Debt to Santa</em></p>
 <figure><img src="../img/5056.webp" width="900" height="900" loading="lazy" alt="PHASE  XXII / The Penitent Guardian"></figure>
-</main><footer><nav class="nav"><a href="c21.html">&#8249; Previous</a><a href="../index.html">Contents</a><a href="c23.html">Next &#8250;</a></nav></footer></body></html>
+</main><footer><nav class="nav"><a href="c21.html">&#8249; Previous</a><a href="../index.html">Contents</a><a href="c23.html">Next &#8250;</a></nav></footer><script id="pgjs">
+(function(){
+var mode='paged';try{mode=localStorage.getItem('cc-mode')||'paged'}catch(e){}
+var bar=document.createElement('div');bar.className='pgbar';document.body.appendChild(bar);
+function setMode(m){try{localStorage.setItem('cc-mode',m)}catch(e){}location.reload()}
+if(mode==='scroll'){var b=document.createElement('button');b.textContent='Switch to page-by-page';b.onclick=function(){setMode('paged')};bar.appendChild(b);return}
+var main=document.querySelector('main');if(!main)return;
+document.body.classList.add('paged');
+var pager=document.createElement('div'),inner=document.createElement('div');pager.className='pager';inner.className='pg-inner';
+while(main.firstChild)inner.appendChild(main.firstChild);pager.appendChild(inner);main.appendChild(pager);
+var links=[].slice.call(document.querySelectorAll('header.top a'));
+var prevH=null,nextH=null;links.forEach(function(a){var t=a.textContent;if(/Previous/.test(t))prevH=a.getAttribute('href');if(/Next/.test(t))nextH=a.getAttribute('href')});
+var left=document.createElement('span');left.className='hint';left.textContent='‹ tap left';
+var pc=document.createElement('span');pc.className='pc';
+var right=document.createElement('span');right.className='hint';right.textContent='tap right ›';
+var tg=document.createElement('button');tg.textContent='Scroll';tg.title='Switch to scrolling';tg.onclick=function(){setMode('scroll')};
+bar.appendChild(left);bar.appendChild(pc);bar.appendChild(right);bar.appendChild(tg);
+var cw=0,step=0,n=1,cur=0,gap=40;
+function layout(keep){
+  var cs=getComputedStyle(pager),pw=pager.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ph=pager.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
+  cw=Math.floor(pw);step=cw+gap;
+  inner.style.cssText='width:'+cw+'px;height:'+Math.floor(ph)+'px;column-width:'+cw+'px;column-gap:'+gap+'px;transition:none';
+  document.documentElement.style.setProperty('--ph',Math.floor(ph)+'px');
+  n=Math.max(1,Math.round((inner.scrollWidth+gap)/step));
+  go(keep==null?cur:keep,true);
+}
+function go(i,now){
+  if(i<0){if(prevH){location.href=prevH.replace(/#.*$/,'')+'#last'}return}
+  if(i>=n){if(nextH){location.href=nextH}return}
+  cur=i;inner.style.transition=now?'none':'';inner.style.transform='translateX('+(-i*step)+'px)';
+  pc.textContent=(i+1)+' / '+n;
+  try{history.replaceState(null,'','#p'+(i+1))}catch(e){}
+  pager.scrollLeft=0;
+}
+var h0=location.hash;
+function startPage(){var m=/^#p(\d+)$/.exec(h0);if(h0==='#last')return n-1;if(m)return Math.min(n-1,Math.max(0,+m[1]-1));return 0}
+function init(){layout(0);go(startPage(),true);inner.style.transition=''}
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(function(){init();setTimeout(function(){var k=cur;layout(k)},400)});
+window.addEventListener('load',function(){layout(cur)});
+var rt;window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout(cur)},150)});
+var moved=false,sx=0,sy=0;
+document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY;moved=false},{passive:true});
+document.addEventListener('touchend',function(e){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5){moved=true;go(cur+(dx<0?1:-1))}});
+document.addEventListener('click',function(e){
+  if(moved){moved=false;return}
+  if(e.target.closest('a,button'))return;
+  if(e.clientY<document.querySelector('header.top').getBoundingClientRect().bottom)return;
+  go(cur+(e.clientX<window.innerWidth*0.4?-1:1));
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(cur+1)}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}
+});
+})();
+</script><script data-goatcounter="https://craigdizzer.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
