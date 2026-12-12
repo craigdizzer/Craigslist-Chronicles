@@ -33,6 +33,7 @@ function toast(t){toastEl.textContent=t;toastEl.classList.add('on');clearTimeout
 var kids=[].slice.call(main.children);
 var lens=[],cum=[],tot=0;
 kids.forEach(function(e,i){e.setAttribute('data-b',i);var l=(e.textContent||'').length+1;lens[i]=l;cum[i]=tot;tot+=l});
+kids.forEach(function(e){if(e.tagName==='P'&&!e.className&&/:\s*$/.test(e.textContent)&&e.textContent.length<220)e.classList.add('lead')});
 D.querySelectorAll('.group').forEach(function(g){var n=g.nextElementSibling;if(n&&n.tagName==='FIGURE')g.classList.add('prefig')});
 var st=D.createElement('style');st.textContent='body.paged .group.prefig{display:none}';D.head.appendChild(st);
 
@@ -130,14 +131,20 @@ W.addEventListener('pagehide',function(){savePos(true)});
 D.addEventListener('visibilitychange',function(){if(D.hidden)savePos(true)});
 
 /* ---------- paged layout ---------- */
-function isCent(e){var c=e.className||'';return /\b(poem|kicker|disp|phase)\b/.test(c)||/^H[123]$/.test(e.tagName)}
+function isCent(e){var c=e.className||'';return /\b(poem|kicker|disp|phase|group)\b/.test(c)||/^H[123]$/.test(e.tagName)}
 function unwrapBlk(){[].slice.call(inner.querySelectorAll(':scope > .blk')).forEach(function(w){while(w.firstChild)inner.insertBefore(w.firstChild,w);inner.removeChild(w)})}
 function regroup(ph){
   unwrapBlk();
   var ks=[].slice.call(inner.children),run=[],hh=0,lim=ph*0.9;
   function eh(e){var cs=getComputedStyle(e);return e.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom)}
   function flush(){if(run.length>1){var w=mk('div','blk');w.setAttribute('data-h',Math.round(hh));var last=run[run.length-1];if(/\b(disp|phase)\b/.test(last.className||'')||/^H[123]$/.test(last.tagName))w.className+=' keep';inner.insertBefore(w,run[0]);run.forEach(function(e){w.appendChild(e)})}run=[];hh=0}
-  ks.forEach(function(e){if(isCent(e)){var h=eh(e);if(run.length&&hh+h>lim)flush();run.push(e);hh+=h}else flush()});flush();
+  function isHead(e){var c=e.className||'';return /^H[123]$/.test(e.tagName)||(/\bkicker\b/.test(c)&&!/\blbl\b/.test(c))||/\b(disp|phase)\b/.test(c)}
+  ks.forEach(function(e){if(isCent(e)){var h=eh(e);
+    if(run.length&&hh+h>lim){var carry=[];
+      var cut=-1;for(var k=run.length-2;k>=0;k--){if(/[.!?:\u201d\u2019")]\s*$/.test(run[k].textContent)){cut=k;break}}
+      if(cut>=0&&cut<run.length-1&&run.length-1-cut<=8)carry=run.splice(cut+1);
+      while(run.length>1&&isHead(run[run.length-1])){carry.unshift(run.pop())}hh=0;run.forEach(function(x){hh+=eh(x)});flush();carry.forEach(function(x){run.push(x);hh+=eh(x)})}
+    run.push(e);hh+=h}else flush()});flush();
 }
 function fixBreaks(ph){
   var ir,guard=0;
@@ -151,7 +158,63 @@ function fixBreaks(ph){
       if(a!==z&&(+b.getAttribute('data-h')||0)<=ph)hit=b;
       else if(/\bkeep\b/.test(b.className)){var nx=b.nextElementSibling;if(nx){var nr=nx.getClientRects();if(nr.length&&pg(nr[0])>z&&(+b.getAttribute('data-h')||0)<=ph*0.8)hit=b}}
     }
-    if(!hit)break;hit.className+=' brk';
+    if(!hit)break;
+    var pv=hit.previousElementSibling;/* keep a lead-in line ("He typed:") with the message that follows it */
+    if(pv&&pv.tagName==='P'&&!pv.classList.contains('brk')&&!isCent(pv)&&/:\s*$/.test(pv.textContent)&&pv.textContent.length<220)pv.className+=' brk';else hit.className+=' brk';
+  }
+  /* headings must never be the last thing on a page: move them (with their group) to the next page */
+  guard=0;
+  while(guard++<200){
+    ir=inner.getBoundingClientRect();var hs=inner.querySelectorAll('h1,h2,h3,p.kicker:not(.lbl),p.disp,p.phase,p.lead'),hit2=null;
+    for(var q2=0;q2<hs.length&&!hit2;q2++){
+      var h=hs[q2],u=h;while(u.parentNode!==inner)u=u.parentNode;
+      {var fr=h.getClientRects()[0];if(!fr||(fr.height>ph*0.3&&fr.height>ph*0.8))continue}/* long text styled as a heading is body text, not a title */
+      if(u.classList.contains('brk'))continue;
+      var nx=h.nextElementSibling;if(!nx){var pp=h.parentNode;if(pp!==inner)nx=pp.nextElementSibling}
+      if(!nx||nx.tagName==='FIGURE')continue;
+      var hr=h.getClientRects()[0],nr=nx.getClientRects()[0];if(!hr||!nr)continue;
+      if(pg(nr)>pg(hr)&&(hr.top-ir.top)>ph*0.25){/* titles in the top quarter belong to a title page and stay together */
+        /* walk back over the contiguous centred run so a message is moved as a whole, never ping-ponged line by line */
+        var st=u,cnt=0;while(cnt<8&&st.previousElementSibling&&(isCent(st.previousElementSibling)||st.previousElementSibling.classList.contains('blk'))&&!st.previousElementSibling.classList.contains('brk')){st=st.previousElementSibling;cnt++}
+        var ft=st.getClientRects()[0];
+        if(ft&&(ft.top-ir.top)>8&&pg(ft)===pg(hr))hit2=st;else if(!(ft&&pg(ft)!==pg(hr)))hit2=u;
+      }
+    }
+    if(!hit2)break;hit2.className+=' brk';
+  }
+  /* table rows (stacked on narrow screens) never split between pages */
+  guard=0;
+  while(guard++<120){
+    ir=inner.getBoundingClientRect();var rows=inner.querySelectorAll('.tw tr'),hit4=null;
+    for(var q4=0;q4<rows.length&&!hit4;q4++){var tr=rows[q4];if(tr.classList.contains('brk')||tr.parentNode.tagName==='THEAD')continue;
+      var cs4=getComputedStyle(tr);if(cs4.display==='table-row')continue;
+      var pgs=[].map.call(tr.children,function(td){return pg(td.getBoundingClientRect())});
+      if(Math.min.apply(null,pgs)!==Math.max.apply(null,pgs))hit4=tr}
+    if(!hit4)break;hit4.className+=' brk';
+  }
+  /* titles may sit anywhere mid-page, but never at the foot of one: with fewer than ~3 lines of room below (or the next line on the next page) the title, with its run of title lines, moves to the next page */
+  guard=0;
+  var lh3=(parseFloat(getComputedStyle(inner).lineHeight)||28)*3;
+  while(guard++<300){
+    ir=inner.getBoundingClientRect();var hs3=inner.querySelectorAll('h1,h2,h3,p.kicker.sec,p.disp,p.phase'),hit3=null;
+    for(var q3=0;q3<hs3.length&&!hit3;q3++){
+      var h3=hs3[q3],u3=h3;while(u3.parentNode!==inner)u3=u3.parentNode;
+      {var fr=h3.getClientRects()[0];if(!fr||(fr.height>ph*0.3&&fr.height>ph*0.8))continue}
+      if(u3.classList.contains('brk')||u3.classList.contains('nb'))continue;
+      var r3=h3.getClientRects()[0];if(!r3)continue;
+      var nx3=h3.nextElementSibling;if(!nx3&&h3.parentNode!==inner)nx3=h3.parentNode.nextElementSibling;
+      if(nx3&&nx3.tagName==='FIGURE')continue;
+      var nr3=nx3&&nx3.getClientRects()[0];
+      var room=ph-(r3.bottom-ir.top),later=nr3&&pg(nr3)>pg(r3);
+      if(((room<lh3&&(r3.top-ir.top)>8)||(later&&(r3.top-ir.top)>ph*0.25))){
+        var st3=u3,c3=0;while(c3<8&&st3.previousElementSibling&&(isCent(st3.previousElementSibling)||st3.previousElementSibling.classList.contains('blk'))&&!st3.previousElementSibling.classList.contains('brk')){st3=st3.previousElementSibling;c3++}
+        var pv3=st3.previousElementSibling;
+        if(pv3&&pv3.classList.contains('brk')&&isCent(pv3)){u3.className+=' nb';continue}/* the title run already starts a page: moving this line alone would strand the one above */
+        var f3=st3.getClientRects()[0];
+        hit3=(f3&&pg(f3)===pg(r3)&&(f3.top-ir.top)>8)?st3:u3;
+      }
+    }
+    if(!hit3)break;hit3.className+=' brk';
   }
 }
 function layout(a){
@@ -160,7 +223,7 @@ function layout(a){
   var cs=getComputedStyle(pager),pw=pager.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),ph=pager.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
   if(pw<50||ph<50)return;
   cw=Math.floor(pw);step=cw+gap;ph_=Math.floor(ph);
-  [].forEach.call(inner.querySelectorAll('.blk.brk'),function(b){b.classList.remove('brk')});
+  [].forEach.call(inner.querySelectorAll('.brk,.nb'),function(b){b.classList.remove('brk');b.classList.remove('nb')});
   inner.style.cssText='width:'+cw+'px;height:auto;transition:none';
   regroup(ph_);
   inner.style.cssText='width:'+cw+'px;height:'+ph_+'px;column-width:'+cw+'px;column-gap:'+gap+'px;transition:none';
