@@ -133,6 +133,20 @@ D.addEventListener('visibilitychange',function(){if(D.hidden)savePos(true)});
 /* ---------- paged layout ---------- */
 function isCent(e){var c=e.className||'';return /\b(poem|kicker|disp|phase|group)\b/.test(c)||/^H[123]$/.test(e.tagName)}
 function unwrapBlk(){[].slice.call(inner.querySelectorAll(':scope > .blk')).forEach(function(w){while(w.firstChild)inner.insertBefore(w.firstChild,w);inner.removeChild(w)})}
+/* title pages of Books I-III: if the opening text only just overflows one phone page, scale it down slightly so it stays on one page */
+function fitOpener(ph){
+  [].forEach.call(inner.children,function(e){e.style.zoom=''});
+  if(!/^b[123]$/.test(id))return;
+  var ks=[].slice.call(inner.children),i=ks.length;
+  while(i>0&&ks[i-1].tagName!=='FIGURE')i--;
+  var run=ks.slice(i);
+  if(!run.length||!run.every(isCent))return;
+  function tot(){var a=run[0].getBoundingClientRect(),z=run[run.length-1].getBoundingClientRect();return z.bottom-a.top}
+  var lim=ph*0.94,h=tot();
+  if(h<=lim||h>lim/0.74)return;
+  var f=1;
+  for(var t=0;t<4&&h>lim;t++){f=Math.max(0.74,f*lim/h);run.forEach(function(e){e.style.zoom=f});var h2=tot();if(Math.abs(h2-h)<1)break;h=h2}
+}
 function regroup(ph){
   unwrapBlk();
   var ks=[].slice.call(inner.children),run=[],hh=0,lim=ph*0.9;
@@ -225,6 +239,7 @@ function layout(a){
   cw=Math.floor(pw);step=cw+gap;ph_=Math.floor(ph);
   [].forEach.call(inner.querySelectorAll('.brk,.nb'),function(b){b.classList.remove('brk');b.classList.remove('nb')});
   inner.style.cssText='width:'+cw+'px;height:auto;transition:none';
+  fitOpener(ph_);
   regroup(ph_);
   inner.style.cssText='width:'+cw+'px;height:'+ph_+'px;column-width:'+cw+'px;column-gap:'+gap+'px;transition:none';
   inner.style.transform='none';
