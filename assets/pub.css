@@ -73,4 +73,9 @@ dialog.lb button:focus-visible{outline:3px solid #ffbf47}
 .pubcover{margin:0 auto 1.2em;max-width:420px}.pubcover img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.45)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.exp a.hasimg{flex-direction:row;align-items:center;gap:14px}.exp a.hasimg img{width:56px;height:84px;object-fit:cover;border-radius:5px;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.5)}.exp a.hasimg span{display:flex;flex-direction:column;min-width:0}
+.exp a.hasimg{flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}.exp a.hasimg img{width:56px;height:84px;object-fit:cover;border-radius:5px;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.5)}.exp a.hasimg span{display:flex;flex-direction:column;min-width:0}
+
+.morestories{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.morestories a{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;padding:12px;text-decoration:none;text-align:center;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.04)}
+.morestories img{display:block;width:100%;max-width:170px;height:auto;border-radius:8px;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.morestories strong{font-size:1.05rem;line-height:1.25}.morestories small{opacity:.8;line-height:1.35}
