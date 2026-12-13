@@ -1,4 +1,4 @@
-/* The Craigslist Chronicles — shared reader styles (all reading pages) */
+/* The Craigslist Chronicles: shared reader styles (all reading pages) */
 :root{--ui-bg:rgba(20,16,14,.94);--ui-fg:#f1e8d8;--ui-line:rgba(255,255,255,.22)}
 html[data-theme=dark]{--tbg:#14110f;--tfg:#e6dccb}
 html[data-theme=sepia]{--tbg:#e9d9b4;--tfg:#3b2a18}

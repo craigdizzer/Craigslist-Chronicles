@@ -1,4 +1,4 @@
-/* The Craigslist Chronicles — shared reader (paged + scroll, stable positions, settings, bookmarks, artwork viewer).
+/* The Craigslist Chronicles: shared reader (paged + scroll, stable positions, settings, bookmarks, artwork viewer).
    Requires assets/manifest.js and assets/phase-config.js. Pages remain readable without JavaScript. */
 (function(){
 'use strict';
@@ -300,7 +300,7 @@ function updateBar(){
   if(pg){ctEl.textContent=(cur+1)+' / '+n;bPrev.setAttribute('aria-label',cur>0?'Previous page':'Previous chapter');bNext.setAttribute('aria-label',cur<n-1?'Next page':'Next chapter')}
   else{ctEl.textContent=pct(p)+'% of chapter';bPrev.setAttribute('aria-label','Previous chapter');bNext.setAttribute('aria-label','Next chapter')}
   meterEl.style.width=pct(p)+'%';
-  mid.title=me.t+' — '+pct(p)+'% of this chapter';
+  mid.title=me.t+': '+pct(p)+'% of this chapter';
 }
 
 /* ---------- panels ---------- */

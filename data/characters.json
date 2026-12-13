@@ -1,0 +1,198 @@
+[
+ {
+  "id": "craig",
+  "name": "Craigdizzer",
+  "alias": "Craig",
+  "category": "Principal figures",
+  "portrait": null
+ },
+ {
+  "id": "evelyn",
+  "name": "Evelyn",
+  "alias": "Formerly Mrs Claus",
+  "category": "Principal figures",
+  "portrait": null
+ },
+ {
+  "id": "nicholas",
+  "name": "Nicholas Claus",
+  "alias": "Santa Claus",
+  "category": "Principal figures",
+  "portrait": null
+ },
+ {
+  "id": "krampus",
+  "name": "Krampus",
+  "alias": null,
+  "category": "Principal figures",
+  "portrait": null
+ },
+ {
+  "id": "bernard",
+  "name": "Bernard",
+  "alias": null,
+  "category": "The North Pole community",
+  "portrait": null
+ },
+ {
+  "id": "edmund",
+  "name": "Edmund",
+  "alias": null,
+  "category": "The North Pole community",
+  "portrait": null
+ },
+ {
+  "id": "clara",
+  "name": "Clara",
+  "alias": null,
+  "category": "The North Pole community",
+  "portrait": null
+ },
+ {
+  "id": "oswald",
+  "name": "Oswald",
+  "alias": null,
+  "category": "The North Pole community",
+  "portrait": null
+ },
+ {
+  "id": "oswald-sister",
+  "name": "Oswald’s sister",
+  "alias": null,
+  "category": "The North Pole community",
+  "portrait": null
+ },
+ {
+  "id": "iris",
+  "name": "Iris",
+  "alias": null,
+  "category": "The North Pole community",
+  "portrait": null
+ },
+ {
+  "id": "astrid",
+  "name": "Astrid",
+  "alias": null,
+  "category": "The North Pole community",
+  "portrait": null
+ },
+ {
+  "id": "thomas",
+  "name": "Thomas",
+  "alias": null,
+  "category": "The ordinary world",
+  "portrait": null
+ },
+ {
+  "id": "anna",
+  "name": "Anna",
+  "alias": null,
+  "category": "The ordinary world",
+  "portrait": null
+ },
+ {
+  "id": "margaret-thomas",
+  "name": "Margaret (Thomas’s late wife)",
+  "alias": null,
+  "category": "The ordinary world",
+  "portrait": null
+ },
+ {
+  "id": "margaret-winter",
+  "name": "Margaret (the Winter House)",
+  "alias": null,
+  "category": "The ordinary world",
+  "portrait": null
+ },
+ {
+  "id": "arthur",
+  "name": "Arthur",
+  "alias": null,
+  "category": "The ordinary world",
+  "portrait": null
+ },
+ {
+  "id": "sophie",
+  "name": "Sophie",
+  "alias": null,
+  "category": "The ordinary world",
+  "portrait": null
+ },
+ {
+  "id": "agnes",
+  "name": "Agnes",
+  "alias": null,
+  "category": "The ordinary world",
+  "portrait": null
+ },
+ {
+  "id": "leah",
+  "name": "Leah",
+  "alias": null,
+  "category": "The ordinary world",
+  "portrait": null
+ },
+ {
+  "id": "dasher",
+  "name": "Dasher",
+  "alias": null,
+  "category": "The nine reindeer",
+  "portrait": null
+ },
+ {
+  "id": "dancer",
+  "name": "Dancer",
+  "alias": null,
+  "category": "The nine reindeer",
+  "portrait": null
+ },
+ {
+  "id": "prancer",
+  "name": "Prancer",
+  "alias": null,
+  "category": "The nine reindeer",
+  "portrait": null
+ },
+ {
+  "id": "vixen",
+  "name": "Vixen",
+  "alias": null,
+  "category": "The nine reindeer",
+  "portrait": null
+ },
+ {
+  "id": "comet",
+  "name": "Comet",
+  "alias": null,
+  "category": "The nine reindeer",
+  "portrait": null
+ },
+ {
+  "id": "cupid",
+  "name": "Cupid",
+  "alias": null,
+  "category": "The nine reindeer",
+  "portrait": null
+ },
+ {
+  "id": "donner",
+  "name": "Donner",
+  "alias": null,
+  "category": "The nine reindeer",
+  "portrait": null
+ },
+ {
+  "id": "blitzen",
+  "name": "Blitzen",
+  "alias": null,
+  "category": "The nine reindeer",
+  "portrait": null
+ },
+ {
+  "id": "rudolph",
+  "name": "Rudolph",
+  "alias": null,
+  "category": "The nine reindeer",
+  "portrait": null
+ }
+]
