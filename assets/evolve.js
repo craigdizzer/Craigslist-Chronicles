@@ -98,7 +98,16 @@ function init(){
   if(kind==='c'){
     if(h)h.classList.add('ctitle');
     var k=main.querySelector('p.kicker');if(k&&!k.querySelector('svg')){k.insertAdjacentHTML('afterbegin',seal(t));k.classList.add('sealwrap')}
-    [].forEach.call(main.querySelectorAll('h2'),function(x){var q=x.textContent.trim();if(/\.$/.test(q)&&!/^End of/i.test(q))x.classList.add('cl')});
+    /* Craigslist entries: only text the story itself says the Craigslist wrote, revealed or displayed on its pages */
+    (function(){var YES=/craigslist|ledger|parchment|\bpages?\b|declaration|entr(?:y|ies)|\bbook\b|quill/i,NO=/\b(sign|banner|hoodie|mug|label|poster|plaque|screen|monitor|billboard|envelope)\b/i;
+      var els=[].slice.call(main.querySelectorAll('h2,p.kicker.dl')),runs=[],cur=[];
+      els.forEach(function(x){var q=x.textContent.trim();if(x.tagName==='H2'){if(cur.length){runs.push(cur);cur=[]}if(/\.$/.test(q)&&!/^End of/i.test(q))runs.push([x]);return}
+        if(cur.length&&x.previousElementSibling!==cur[cur.length-1]){runs.push(cur);cur=[]}if(q||cur.length)cur.push(x)});if(cur.length)runs.push(cur);
+      runs.forEach(function(run){var q=run.map(function(x){return x.textContent.trim()}).join(' ').trim();if(!/\.$/.test(q)||/^End of/i.test(q))return;
+        var p=run[0].previousElementSibling,n=0,txt=[],chain=false;while(p&&n<5){if(p.classList.contains('cl'))chain=true;else if(p.textContent.trim()){txt.push(p.textContent.trim());n++}p=p.previousElementSibling}
+        var near=txt[0]||'',all=txt.join(' ');
+        if(chain||(YES.test(all)&&!NO.test(near))){run.forEach(function(x){x.classList.add('cl')});if(run[0].tagName==='P'){run[0].classList.add('cl1');run[run.length-1].classList.add('cll')}}})})();
+
     var hs=main.querySelectorAll('h2');for(var i=0;i<hs.length;i++){if(/^End of Chapter/i.test(hs[i].textContent)){hs[i].classList.add('endh');var e=document.createElement('p');e.className='kicker endwrap';e.innerHTML=endSvg(t);hs[i].parentNode.insertBefore(e,hs[i]);break}}
   }else if(kind==='b'){
     var d=main.querySelector('p.disp');if(d&&!d.querySelector('svg')){d.insertAdjacentHTML('afterbegin',seal(t,t.roman,'b').replace('width="84" height="84"','width="60" height="60"'));d.classList.add('sealwrap')}
