@@ -25,8 +25,21 @@ html[data-evo=dark] .ctitle{background:linear-gradient(180deg,var(--d1) 0,var(--
 .ctitle.booktitle{font-size:1.9em;font-style:normal;font-weight:400;line-height:1.1}.ctitle.booktitle strong{font-weight:400}
 html[data-evo=dark] .dcap::first-letter{color:var(--d2)}
 /* backgrounds: faint phase tint */
-html[data-phase]:not([data-theme]) body{background:radial-gradient(90% 38% at 50% 0,var(--tg),transparent 72%),radial-gradient(120% 70% at 50% 0%,#f2e4ca,color-mix(in srgb,#f2e4ca 78%,#000)) fixed}
-html[data-evo=dark] body{background:radial-gradient(90% 38% at 50% 0,var(--tg),transparent 72%),var(--bg)}
+html[data-evo=dark][data-phase=arch] body,html[data-evo=dark][data-phase^=b] body{background:radial-gradient(90% 38% at 50% 0,var(--tg),transparent 72%),var(--bg)}
 .booktitle::before{display:none}
 html[data-theme=dark] h2:not(.ctitle):after,html[data-theme=dark] .endorn,html[data-theme=sepia] .endorn{filter:brightness(2.4) saturate(.8)}html[data-theme=sepia] h2:not(.ctitle):after{filter:none}
 p.disp.sealwrap{margin-top:.6em}p.disp.sealwrap .seal{margin-bottom:.1em}
+/* ---- living parchment layer ---- */
+.fx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(70% 38% at 0 0,rgba(10,4,10,calc(var(--cor,0)*.9)),transparent 70%),radial-gradient(70% 38% at 100% 0,rgba(10,4,10,calc(var(--cor,0)*.9)),transparent 70%),radial-gradient(70% 38% at 0 100%,rgba(10,4,10,calc(var(--cor,0)*.9)),transparent 70%),radial-gradient(70% 38% at 100% 100%,rgba(10,4,10,calc(var(--cor,0)*.9)),transparent 70%),var(--grain)}
+.fx svg{position:absolute;inset:0;width:100%;height:100%}
+.fx .cr{mask:url(#m1)}.fx.open .cr{mask:url(#m2)}
+html[data-phase][data-theme=parchment]{background:var(--pbg)!important}
+html[data-phase][data-theme=parchment] body{background:transparent!important}
+html[data-phase][data-theme=parchment] main{box-shadow:inset 0 0 0 5px var(--pbg),inset 0 0 0 6px color-mix(in srgb,var(--acc) 45%,transparent)!important}
+html[data-phase][data-theme=parchment] header.top{background:var(--pbg)}
+html[data-phase][data-theme=parchment] figure img{filter:none}
+@media(prefers-reduced-motion:reduce){.fx{transition:none}}
+html:not([data-theme=parchment]) .fx{display:none}
+html[data-phase][data-theme=parchment] p.kicker{color:var(--kc)!important}
+html[data-phase][data-theme=parchment] main h2,html[data-phase][data-theme=parchment] main h3,html[data-phase][data-theme=parchment] main .phase,html[data-phase][data-theme=parchment] main .disp,html[data-phase][data-theme=parchment] main :is(h2,h3,.phase,.disp) strong,html[data-phase][data-theme=parchment] main h1:not(.ctitle),html[data-phase][data-theme=parchment] main h1:not(.ctitle) strong{color:var(--kc)!important}
