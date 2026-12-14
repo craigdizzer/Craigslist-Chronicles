@@ -68,3 +68,12 @@ html[data-phase] main p.kicker.cl,html[data-phase][data-theme=parchment] main p.
 p.kicker.cl1::before{content:"";display:block;height:16px;margin:0 auto .45em;background:var(--entsvg) center/contain no-repeat;filter:drop-shadow(0 0 5px var(--entc,transparent))}
 p.kicker.cl::after{content:"";display:block;position:absolute;inset:-.3em -3%;z-index:-1;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 18% 80%,var(--entc) 60%,transparent),radial-gradient(2px 2px at 52% 90%,var(--entc) 60%,transparent),radial-gradient(1.5px 1.5px at 86% 70%,var(--entc) 60%,transparent),radial-gradient(closest-side,var(--entglow,transparent),transparent 88%);background-repeat:no-repeat;animation:clember 4.5s linear infinite}
 @media (prefers-reduced-motion:reduce){html[data-phase] main p.kicker.cl,p.kicker.cl::after{animation:none!important}}
+
+/* Archives of Eternity: midnight page, ivory text, gold headings, for comfortable reading */
+html.arch[data-theme=parchment]{background:#050c1c!important;--bg:#050c1c;--fg:#ece5d2}
+html.arch[data-theme=parchment] body{background:radial-gradient(90% 34% at 50% 0,rgba(201,162,77,.14),transparent 72%),#050c1c!important;color:#ece5d2!important}
+html.arch[data-theme=parchment] main,html.arch[data-theme=parchment] main p,html.arch[data-theme=parchment] main li{color:#ece5d2!important}
+html.arch[data-theme=parchment] main p{line-height:1.62}
+html.arch[data-theme=parchment] main h1:not(.ctitle),html.arch[data-theme=parchment] main h2:not(.ctitle),html.arch[data-theme=parchment] main h3,html.arch[data-theme=parchment] main .group,html.arch[data-theme=parchment] main p.kicker{color:#e6c878!important;opacity:1}
+html.arch[data-theme=parchment] header.top,html.arch[data-theme=parchment] header.top a{color:#e6c878!important;background-color:#071937}
+html.arch[data-theme=parchment] main em{color:#d9e4f5}

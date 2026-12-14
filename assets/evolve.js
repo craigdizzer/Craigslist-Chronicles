@@ -90,7 +90,7 @@ function init(){
   if(m){var n=+m[1];if(n<1||n>24)return;t=tokens(n);kind='c';de.setAttribute('data-phase',n)}
   else if(bk){var bn=+bk[1];t=tokens(bn===1?1:bn===2?9:17);t.roman=['','I','II','III'][bn];kind='b';var dk=[['#ffd9c8','#e8805a','#b8272f'],['#efe4ff','#b99be6','#7a4fb8'],['#ffffff','#cfe0ff','#6fa0e6']][bn-1];t.dk1=dk[0];t.dk2=dk[1];t.dk3=dk[2];de.setAttribute('data-phase','b'+bn);de.setAttribute('data-evo','dark')}
   else if(ep){t=tokens(24);t.p=1;t.glow='rgba(60,134,224,.2)';t.roman='';kind='e';de.setAttribute('data-phase','ep')}
-  else if(ar){t=archTokens();kind='a';de.setAttribute('data-phase','arch');de.setAttribute('data-evo','dark')}
+  else if(ar){t=archTokens();kind='a';de.setAttribute('data-phase','arch');de.setAttribute('data-evo','dark');de.classList.add('arch')}
   else return;
   apply(de,t);setDeco(t);
   var main=document.querySelector('main');if(!main)return;
