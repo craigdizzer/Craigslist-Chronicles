@@ -1,0 +1,32 @@
+/* Phase evolution layer: raised metallic titles (no blur on the lettering) and chapter seals. */
+.ctitle{position:relative;isolation:isolate;letter-spacing:var(--tls,0);
+  background:linear-gradient(180deg,var(--th) 0,var(--tm) 46%,var(--tl) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;
+  color:transparent!important;-webkit-text-fill-color:transparent;-webkit-text-stroke:.6px var(--te);
+  filter:drop-shadow(0 var(--td) 0 var(--ts)) drop-shadow(0 calc(var(--td)*2.2) 0 rgba(0,0,0,.18))}
+.ctitle strong{color:inherit!important}
+.ctitle::before{content:"";position:absolute;inset:-.1em -2%;z-index:-1;background:radial-gradient(closest-side,var(--tg),transparent 72%);-webkit-text-fill-color:initial;pointer-events:none}
+html[data-theme=dark] .ctitle{background:linear-gradient(180deg,var(--d1) 0,var(--d2) 50%,var(--d3) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-stroke:.5px rgba(0,0,0,.55)}
+.sealwrap{margin-bottom:.4em}.sealwrap .seal{display:block;margin:0 auto .35em;overflow:visible}
+@media print{.ctitle::before{display:none}}
+/* drop capitals */
+.dcap::first-letter{float:left;font-family:HK,CG,serif;font-size:3.1em;line-height:.82;padding:.07em .09em 0 0;color:var(--tm);text-shadow:1px 1px 0 var(--ts);-webkit-text-stroke:.4px var(--te)}
+html[data-theme=dark] .dcap::first-letter,html[data-theme=sepia] .dcap::first-letter{color:var(--d2)}
+/* dividers and ending ornaments */
+h2:not(.ctitle):after{background:var(--divimg) center/contain no-repeat!important;width:200px!important;height:18px!important;opacity:1!important;margin:.35em auto 0!important}
+h2.endh:after{display:none}
+.endwrap{margin:1.6em 0 .2em!important}.endwrap .endorn{display:block;margin:0 auto;max-width:100%;overflow:visible}
+/* frame corners */
+html[data-phase] main{position:relative}
+html[data-phase] main::before,html[data-phase] main::after{content:"";position:absolute;left:-6px;right:-6px;height:52px;pointer-events:none;background-repeat:no-repeat}
+html[data-phase] main::before{top:-14px;background-image:var(--ctl),var(--ctr);background-position:left top,right top}
+html[data-phase] main::after{bottom:-14px;background-image:var(--cbl),var(--cbr);background-position:left bottom,right bottom}
+/* book and epilogue titles, dark pages */
+html[data-evo=dark] .ctitle{background:linear-gradient(180deg,var(--d1) 0,var(--d2) 50%,var(--d3) 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-stroke:.5px rgba(0,0,0,.5)}
+.ctitle.booktitle{font-size:1.9em;font-style:normal;font-weight:400;line-height:1.1}.ctitle.booktitle strong{font-weight:400}
+html[data-evo=dark] .dcap::first-letter{color:var(--d2)}
+/* backgrounds: faint phase tint */
+html[data-phase]:not([data-theme]) body{background:radial-gradient(90% 38% at 50% 0,var(--tg),transparent 72%),radial-gradient(120% 70% at 50% 0%,#f2e4ca,color-mix(in srgb,#f2e4ca 78%,#000)) fixed}
+html[data-evo=dark] body{background:radial-gradient(90% 38% at 50% 0,var(--tg),transparent 72%),var(--bg)}
+.booktitle::before{display:none}
+html[data-theme=dark] h2:not(.ctitle):after,html[data-theme=dark] .endorn,html[data-theme=sepia] .endorn{filter:brightness(2.4) saturate(.8)}html[data-theme=sepia] h2:not(.ctitle):after{filter:none}
+p.disp.sealwrap{margin-top:.6em}p.disp.sealwrap .seal{margin-bottom:.1em}

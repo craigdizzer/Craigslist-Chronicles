@@ -143,9 +143,9 @@ function fitOpener(ph){
   if(!run.length||!run.every(isCent))return;
   function tot(){var a=run[0].getBoundingClientRect(),z=run[run.length-1].getBoundingClientRect();return z.bottom-a.top}
   var lim=ph*0.94,h=tot();
-  if(h<=lim||h>lim/0.74)return;
+  if(h<=lim||h>lim/0.66)return;
   var f=1;
-  for(var t=0;t<4&&h>lim;t++){f=Math.max(0.74,f*lim/h);run.forEach(function(e){e.style.zoom=f});var h2=tot();if(Math.abs(h2-h)<1)break;h=h2}
+  for(var t=0;t<4&&h>lim;t++){f=Math.max(0.66,f*lim/h);run.forEach(function(e){e.style.zoom=f});var h2=tot();if(Math.abs(h2-h)<1)break;h=h2}
 }
 function regroup(ph){
   unwrapBlk();
