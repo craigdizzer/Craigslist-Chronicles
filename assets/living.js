@@ -30,6 +30,12 @@ if(dark){var t2=Object.assign({},t,{ring:mix(t.ring,'#f0d9a0',.55),mid:mix(t.hi,
   var sv=document.querySelector('main p.sealwrap > svg.seal');if(sv)sv.outerHTML=E.seal(t2);var ew=document.querySelector('.endwrap');if(ew)ew.innerHTML=E.endSvg(t2)}
 /* inline colours (names, headings) are lifted or deepened until they read on this page */
 [].forEach.call(document.querySelectorAll('main [style*="color"]'),function(e){if(e.classList.contains('ctitle'))return;var c=e.style.color;if(!c)return;var m=/rgb\((\d+),\s*(\d+),\s*(\d+)\)/.exec(c);if(!m)return;var h=r2h([+m[1],+m[2],+m[3]]);var h2=ensure(h,bg,5);if(h2!==h)e.style.color=h2});
+/* the Craigslist's own entries: illuminated inscriptions in the phase's dominant magic colour */
+var dom=ph.crimsonRatio>=ph.amethystRatio&&ph.crimsonRatio>=ph.sapphireRatio?CR:ph.amethystRatio>=ph.sapphireRatio?AM:SA,ent=ensure(mix(dom,dark?'#ffffff':'#000000',dark?.38:.3),bg,6.5);
+var core=dark?ensure(mix(dom,'#ffffff',.78),bg,7):ensure(mix(dom,'#000000',.45),bg,7);
+s.setProperty('--ent',core);s.setProperty('--entglow',dark?dom+'66':dom+'30');s.setProperty('--entc',dom);
+s.setProperty('--entts',dark?'0 0 1px '+core+',0 0 4px '+dom+',0 0 10px '+dom+',0 0 22px '+dom+',0 0 40px '+dom+'99':'0 0 1px '+dom+'cc,0 0 5px '+dom+'88,0 0 12px '+dom+'55');
+s.setProperty('--entsvg','url("data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 16" width="220" height="16"><defs><linearGradient id="g"><stop offset="0" stop-color="'+dom+'" stop-opacity="0"/><stop offset=".5" stop-color="'+dom+'"/><stop offset="1" stop-color="'+dom+'" stop-opacity="0"/></linearGradient></defs><path d="M0 8H92M128 8H220" stroke="url(#g)" stroke-width="1.4"/><path d="M110 1L116 8L110 15L104 8Z" fill="'+dom+'"/><path d="M110 4L113 8L110 12L107 8Z" fill="'+(dark?'#fff':'#fff')+'" fill-opacity=".85"/></svg>')+'")');
 /* fracture network: one seeded network, revealed progressively, so the same cracks grow, then heal */
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 var R=rng(20261214),W=1000,H=1600,O=[[0,0,.7],[W,0,2.4],[0,H,-.7],[W,H,3.9],[0,520,.1],[0,1120,-.2],[W,720,3.1],[W,1300,3.4],[300,0,1.5],[720,0,1.7],[260,H,-1.5],[760,H,-1.6]];

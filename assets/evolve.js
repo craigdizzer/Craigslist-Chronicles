@@ -98,6 +98,7 @@ function init(){
   if(kind==='c'){
     if(h)h.classList.add('ctitle');
     var k=main.querySelector('p.kicker');if(k&&!k.querySelector('svg')){k.insertAdjacentHTML('afterbegin',seal(t));k.classList.add('sealwrap')}
+    [].forEach.call(main.querySelectorAll('h2'),function(x){var q=x.textContent.trim();if(/\.$/.test(q)&&!/^End of/i.test(q))x.classList.add('cl')});
     var hs=main.querySelectorAll('h2');for(var i=0;i<hs.length;i++){if(/^End of Chapter/i.test(hs[i].textContent)){hs[i].classList.add('endh');var e=document.createElement('p');e.className='kicker endwrap';e.innerHTML=endSvg(t);hs[i].parentNode.insertBefore(e,hs[i]);break}}
   }else if(kind==='b'){
     var d=main.querySelector('p.disp');if(d&&!d.querySelector('svg')){d.insertAdjacentHTML('afterbegin',seal(t,t.roman,'b').replace('width="84" height="84"','width="60" height="60"'));d.classList.add('sealwrap')}
