@@ -318,6 +318,28 @@ function updateBar(){
   mid.title=me.t+': '+pct(p)+'% of this chapter';
 }
 
+/* ---------- go to page (tap the page counter) ---------- */
+ctEl.style.cursor='pointer';ctEl.setAttribute('role','button');ctEl.setAttribute('tabindex','0');ctEl.setAttribute('aria-label','Go to page');
+function openJump(){
+  if(ctEl.querySelector('input'))return;
+  var pg=isPaged(),max=pg?n:100,min=pg?1:0,cv=pg?cur+1:pct(chProg(scrollAnchor()));
+  ctEl.innerHTML='<input type="number" inputmode="numeric" min="'+min+'" max="'+max+'" value="'+cv+'" aria-label="'+(pg?'Page number':'Percent of chapter')+'" style="width:3.8em;background:transparent;color:inherit;border:1px solid currentColor;border-radius:6px;text-align:center;font:inherit;padding:0 .2em"> '+(pg?'/ '+n:'%');
+  var inp=ctEl.querySelector('input'),fin=false;
+  function end(ok){
+    if(fin)return;fin=true;
+    if(ok){var v=parseInt(inp.value,10);
+      if(v>=min&&v<=max){if(pg)go(v-1);else W.scrollTo(0,Math.max(0,(D.documentElement.scrollHeight-W.innerHeight)*v/100))}
+      else toast('Enter '+min+' to '+max)}
+    updateBar();
+  }
+  inp.addEventListener('keydown',function(e){e.stopPropagation();if(e.key==='Enter'){e.preventDefault();end(true)}else if(e.key==='Escape'){end(false)}});
+  inp.addEventListener('blur',function(){end(false)});
+  inp.addEventListener('click',function(e){e.stopPropagation()});
+  inp.focus();inp.select();
+}
+ctEl.addEventListener('click',openJump);
+ctEl.addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&!ctEl.querySelector('input')){e.preventDefault();openJump()}});
+
 /* ---------- panels ---------- */
 var back=mk('div','pnl-back');B.appendChild(back);B.appendChild(toastEl);
 var openP=null,lastF=null;
